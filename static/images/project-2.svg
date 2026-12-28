@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sample Project 2 Preview">
+  <defs>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="p2a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#p2)"/>
+  <rect x="52" y="48" width="536" height="304" rx="18" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="86" y="88" width="240" height="26" rx="8" fill="url(#p2a)"/>
+  <rect x="86" y="130" width="270" height="14" rx="5" fill="#334155"/>
+  <rect x="86" y="156" width="230" height="14" rx="5" fill="#334155"/>
+  <rect x="86" y="196" width="110" height="36" rx="9" fill="url(#p2a)"/>
+  <rect x="396" y="88" width="156" height="156" rx="20" fill="#1e293b" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M446 166l22-22 22 22-22 22z" fill="#06b6d4"/>
+  <rect x="86" y="266" width="466" height="54" rx="12" fill="#1e293b"/>
+  <text x="320" y="384" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Sample Project 2 — Responsive Frontend UI Template</text>
+</svg>

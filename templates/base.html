@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title|default(meta.title) }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  <meta name="keywords" content="{{ meta.keywords }}">
+  <meta name="author" content="{{ profile.full_name }}">
+
+  <!-- Apply saved theme before first paint to avoid theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Decorative Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}#home" class="brand" aria-label="{{ meta.brand_name }} Home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span class="brand-text">{{ meta.brand_name }}</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="{{ url_for('home') }}#home" class="nav-link active">Home</a>
+        <a href="{{ url_for('home') }}#about" class="nav-link">About</a>
+        <a href="{{ url_for('home') }}#skills" class="nav-link">Skills</a>
+        <a href="{{ url_for('home') }}#projects" class="nav-link">Projects</a>
+        <a href="{{ url_for('home') }}#education" class="nav-link">Education</a>
+        <a href="{{ url_for('home') }}#certificates" class="nav-link">Certificates</a>
+        <a href="{{ url_for('home') }}#experience" class="nav-link">Experience</a>
+        <a href="{{ url_for('home') }}#contact" class="nav-link">Contact</a>
+        <a href="{{ url_for('download_resume') }}" class="btn btn-sm btn-gradient mobile-nav-resume">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Download Resume</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle Dark or Light Mode"
+          title="Toggle Dark / Light Mode"
+        >
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <a href="{{ url_for('download_resume') }}" class="btn btn-sm btn-gradient nav-resume-btn">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Resume</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-toggle"
+          id="mobileMenuToggle"
+          aria-label="Open Navigation Menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="{{ url_for('home') }}#home" class="brand">
+          <span class="brand-mark">&lt;/&gt;</span>
+          <span class="brand-text">{{ meta.brand_name }}</span>
+        </a>
+        <p>{{ profile.degree }} &bull; {{ profile.university }} &bull; {{ profile.location }}</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="{{ url_for('home') }}#about">About</a>
+        <a href="{{ url_for('home') }}#skills">Skills</a>
+        <a href="{{ url_for('home') }}#projects">Projects</a>
+        <a href="{{ url_for('home') }}#resume">Resume</a>
+        <a href="{{ url_for('home') }}#contact">Contact</a>
+      </div>
+
+      <div class="footer-socials">
+        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:{{ profile.email }}" aria-label="Email {{ profile.name }}" title="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; {{ current_year }} {{ profile.full_name }}. Built with Python Flask, Jinja2, HTML5, CSS3 &amp; JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
