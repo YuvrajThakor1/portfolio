@@ -98,17 +98,18 @@ PROJECTS = [
         "demo_url": "http://127.0.0.1:5173",
     },
     {
-        "title": "Sample Project 2 — Responsive Portfolio UI",
-        "is_sample": True,
-        "image": "images/project-2.svg",
+        "title": "Veridian — Real Estate Website (WordPress)",
+        "is_sample": False,
+        "image": "images/veridian-real-estate.svg",
         "description": (
-            "[Sample Template — Replace with your own project] A modern personal "
-            "portfolio layout featuring theme switching, interactive filtering, and "
-            "mobile-first responsive grids."
+            "Responsive WordPress real-estate website built with Astra theme and "
+            "Elementor Pro. Features property listings with detailed descriptions, "
+            "image galleries, location details, custom categories, Rank Math SEO, "
+            "and WPForms inquiry forms for lead generation."
         ),
-        "technologies": ["HTML", "CSS", "JavaScript", "Jinja2"],
-        "github_url": "https://github.com/your-username/sample-project-2",
-        "demo_url": "https://example.com/sample-demo-2",
+        "technologies": ["WordPress", "Elementor Pro", "Astra", "Rank Math SEO", "WPForms"],
+        "github_url": "",
+        "demo_url": "http://localhost/veridian",
     },
     {
         "title": "Sample Project 3 — SQL Query & Inventory Tool",
