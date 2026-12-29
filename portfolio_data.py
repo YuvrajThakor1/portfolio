@@ -109,7 +109,7 @@ PROJECTS = [
         ),
         "technologies": ["WordPress", "Elementor Pro", "Astra", "Rank Math SEO", "WPForms"],
         "github_url": "",
-        "demo_url": "http://localhost/veridian",
+        "demo_url": "https://dev-veridian-real-estate.pantheonsite.io/",
     },
     {
         "title": "Sample Project 3 — SQL Query & Inventory Tool",
